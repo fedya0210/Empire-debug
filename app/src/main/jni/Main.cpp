@@ -125,6 +125,7 @@ void Changes(JNIEnv *env, jclass clazz, jobject obj, jint featNum, jstring featN
         default:
             break;
     }
+}
 
 // we will run our hacks in a new thread so our while loop doesn't block process main thread
 void hack_thread() {
