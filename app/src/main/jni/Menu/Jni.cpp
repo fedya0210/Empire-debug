@@ -112,9 +112,32 @@ void CheckOverlayPermission(JNIEnv *env, jclass thiz, jobject ctx) {
     LOGI(OBFUSCATE("Start Activity Overlay Menu"));
 
     jclass menuClass = env->FindClass(OBFUSCATE("com/android/support/Menu"));
+    if (env->ExceptionCheck() || !menuClass) {
+        env->ExceptionClear();
+        return;
+    }
+
     jmethodID menuCtor = env->GetMethodID(menuClass, OBFUSCATE("<init>"), OBFUSCATE("(Landroid/content/Context;)V"));
+    if (env->ExceptionCheck() || !menuCtor) {
+        env->ExceptionClear();
+        return;
+    }
+
     jobject menuObj = env->NewObject(menuClass, menuCtor, ctx);
+    if (env->ExceptionCheck() || !menuObj) {
+        env->ExceptionClear();
+        return;
+    }
 
     jmethodID setWinActivity = env->GetMethodID(menuClass, OBFUSCATE("SetWindowManagerActivity"), OBFUSCATE("()V"));
+    if (env->ExceptionCheck() || !setWinActivity) {
+        env->ExceptionClear();
+        return;
+    }
+
     env->CallVoidMethod(menuObj, setWinActivity);
+    if (env->ExceptionCheck()) {
+        env->ExceptionClear();
+    }
 }
+
