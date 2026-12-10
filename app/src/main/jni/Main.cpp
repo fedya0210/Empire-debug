@@ -136,12 +136,12 @@ void hack_thread() {
     }
 
 #if defined(__aarch64__)
-    get_GameController = (void* (*)()) getAbsoluteAddress(targetLibName, OFFSET_GET_GAME_CONTROLLER);
-    IncreaseMoney = (void (*)(void*, int)) getAbsoluteAddress(targetLibName, OFFSET_INCREASE_MONEY);
-    AddAdviceAmount = (void (*)(void*, int)) getAbsoluteAddress(targetLibName, OFFSET_ADD_ADVICE);
-    IncreaseBranchLevel = (void (*)(void*, int, int)) getAbsoluteAddress(targetLibName, OFFSET_INCREASE_BRANCH);
-    TryIncreaseBuildingLevel = (bool (*)(void*, int)) getAbsoluteAddress(targetLibName, OFFSET_UPGRADE_BUILDING);
-    CheatWinGame = (void (*)(void*)) getAbsoluteAddress(targetLibName, OFFSET_CHEAT_WIN);
+    get_GameController = (void* (*)()) getAbsoluteAddress(targetLibName, OBFUSCATE("0x15608FC"));
+    IncreaseMoney = (void (*)(void*, int)) getAbsoluteAddress(targetLibName, OBFUSCATE("0xA7030C"));
+    AddAdviceAmount = (void (*)(void*, int)) getAbsoluteAddress(targetLibName, OBFUSCATE("0x9504B4"));
+    IncreaseBranchLevel = (void (*)(void*, int, int)) getAbsoluteAddress(targetLibName, OBFUSCATE("0xA7039C"));
+    TryIncreaseBuildingLevel = (bool (*)(void*, int)) getAbsoluteAddress(targetLibName, OBFUSCATE("0xA705F0"));
+    CheatWinGame = (void (*)(void*)) getAbsoluteAddress(targetLibName, OBFUSCATE("0xA6EC84"));
 #endif
 
     LOGI(OBFUSCATE("Done"));
