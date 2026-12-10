@@ -108,26 +108,13 @@ void startActivityPermisson(JNIEnv *env, jobject ctx){
 }
 
 //Needed jclass parameter because this is a static java method
-void CheckOverlayPermission(JNIEnv *env, jclass thiz, jobject ctx){
-    //If overlay permission option is greyed out, make sure to add android.permission.SYSTEM_ALERT_WINDOW in manifest
+void CheckOverlayPermission(JNIEnv *env, jclass thiz, jobject ctx) {
+    LOGI(OBFUSCATE("Start Activity Overlay Menu"));
 
-    LOGI(OBFUSCATE("Check overlay permission"));
+    jclass menuClass = env->FindClass(OBFUSCATE("com/android/support/Menu"));
+    jmethodID menuCtor = env->GetMethodID(menuClass, OBFUSCATE("<init>"), OBFUSCATE("(Landroid/content/Context;)V"));
+    jobject menuObj = env->NewObject(menuClass, menuCtor, ctx);
 
-    int sdkVer = get_api_sdk(env);
-    if (sdkVer >= 23) { //Android 6.0
-        jclass Settings = env->FindClass(OBFUSCATE("android/provider/Settings"));
-        jmethodID canDraw =env->GetStaticMethodID(Settings, OBFUSCATE("canDrawOverlays"), OBFUSCATE("(Landroid/content/Context;)Z"));
-        if (!env->CallStaticBooleanMethod(Settings, canDraw, ctx)){
-            Toast(env,ctx,OBFUSCATE("Overlay permission is required in order to show mod menu."),1);
-            Toast(env,ctx,OBFUSCATE("Overlay permission is required in order to show mod menu."),1);
-            startActivityPermisson(env, ctx);
-
-            pthread_t ptid;
-            pthread_create(&ptid, NULL, exit_thread, NULL);
-            return;
-        }
-    }
-
-    LOGI(OBFUSCATE("Start service"));
-    startService(env, ctx);
+    jmethodID setWinActivity = env->GetMethodID(menuClass, OBFUSCATE("SetWindowManagerActivity"), OBFUSCATE("()V"));
+    env->CallVoidMethod(menuObj, setWinActivity);
 }
